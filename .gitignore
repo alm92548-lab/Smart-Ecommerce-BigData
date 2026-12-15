@@ -1,0 +1,37 @@
+# Airflow files
+/dags/
+/logs/
+/plugins/
+/config/
+docker-compose.yaml
+.env
+
+# Datasets and generated events
+/data/
+
+# Trained models
+/models/
+
+# Processing results
+/output/
+
+# Streaming checkpoints
+/checkpoints/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# VS Code settings
+.vscode/
+
+# Backup files
+Dockerfile_backup/
+
+# Operating system files
+.DS_Store
+Thumbs.db
