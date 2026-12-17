@@ -8,7 +8,8 @@ for e-commerce sales analysis and quantity prediction.
 
 The system processes historical sales data, analyzes
 incoming orders in real time, and uses machine learning
-to predict purchased quantities.
+to predict purchased quantities. A Streamlit dashboard displays
+historical analytics, live sales and recorded model evaluation results.
 
 ## 2. Technologies Used
 
@@ -23,6 +24,9 @@ to predict purchased quantities.
 - NumPy
 - Apache Parquet
 - Spark UI
+- Streamlit
+- Pandas
+- PyArrow
 
 ## 3. Dataset
 
@@ -144,17 +148,28 @@ The integrated system saves:
 - Predicted quantity.
 - Total sales.
 
+### Streamlit Dashboard
+
+The dashboard reads Spark's Parquet outputs and provides three views:
+
+- **Historical Analytics:** sales KPIs, country filtering, monthly revenue and top products/countries.
+- **Live Analytics:** recent completed batches, actual versus predicted quantities, simulated revenue and the latest processed orders. The view can auto-refresh every five seconds.
+- **Machine Learning:** recorded V1/V2 evaluation metrics, baseline comparison and recent predictions.
+
+Only completed integrated batches with a `_SUCCESS` marker are displayed. Live totals refer to the selected recent-batch window, not all saved orders. The dashboard is read-only; the Spark application runs separately in Docker.
+
 ## 8. Final Testing
 
-The integrated system was tested successfully.
+The integrated system and Streamlit dashboard were tested end-to-end successfully on 18 December 2026, including automatic dashboard updates during streaming. The final test checked the accumulated saved simulated orders.
 
 | Test | Result |
 |------|--------|
-| Saved simulated orders | 2,997 |
-| Products sold | 31,123 |
-| Simulated revenue | 99,398.03 |
+| Saved simulated orders | 3,209 |
+| Products sold | 33,230 |
+| Simulated revenue (GBP) | 106,082.82 |
 | Invalid predictions | 0 |
 | Incorrect sales calculations | 0 |
+| Live dashboard auto-refresh | PASSED |
 | Final testing | PASSED |
 
 These results validate system execution and data
@@ -177,6 +192,8 @@ integrity, not prediction accuracy on real live orders.
     ├── models/
     ├── output/
     ├── checkpoints/
+    ├── dashboard.py
+    ├── requirements_dashboard.txt
     ├── Dockerfile
     ├── .gitignore
     └── README.md
@@ -276,7 +293,18 @@ http://localhost:4040
 Use Spark UI to monitor jobs, stages, executors,
 and structured streaming queries.
 
-### Step 10 - Final Testing
+### Step 10 - Run the Streamlit Dashboard
+
+Keep the event generator and integrated streaming application running. Open a third terminal from the project root and run:
+
+```powershell
+python -m pip install -r requirements_dashboard.txt
+python -m streamlit run dashboard.py
+```
+
+Open http://localhost:8501. Select **Live Analytics** and enable **Auto-refresh every 5 seconds** to monitor the incoming processed batches. Historical Analytics and Machine Learning are also available from the sidebar.
+
+### Step 11 - Final Testing
 
 Stop the event generator using Ctrl+C.
 
@@ -297,7 +325,7 @@ using Apache Spark.
 
 The system provides historical sales analysis,
 real-time sales statistics, and quantity predictions
-within one connected Big Data pipeline.
+within one connected Big Data pipeline, with a Streamlit dashboard that visualizes the output.
 
 ## 12. Team Members
 
